@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboTechi Foundation | Learn, Build, Connect</title>
+  <meta name="description" content="RoboTechi Foundation is the nonprofit education arm of RoboTechi Co., focused on web development, microcontrollers, electronics, and networking through accessible hands-on learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --surface:#ffffff;
+      --surface-2:#eef3ff;
+      --text:#151826;
+      --muted:#5c6477;
+      --line:#d8e0f3;
+      --primary:#6b2bd9;
+      --primary-2:#8d57ea;
+      --accent:#00c389;
+      --accent-2:#12e6a4;
+      --shadow:0 16px 50px rgba(50, 53, 120, 0.12);
+      --radius:24px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Arial Rounded MT Bold, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(107,43,217,.10), transparent 30%),
+        radial-gradient(circle at top right, rgba(0,195,137,.12), transparent 28%),
+        linear-gradient(180deg, #f8faff 0%, #f4f7fc 100%);
+      color:var(--text);
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+
+    .container{width:min(calc(100% - 2rem), var(--max));margin:0 auto}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:.55rem;
+      padding:.5rem .9rem;border-radius:999px;
+      background:rgba(107,43,217,.08);color:var(--primary);
+      font-weight:700;font-size:.85rem;letter-spacing:.01em
+    }
+    .eyebrow::before{
+      content:"";
+      width:.55rem;height:.55rem;border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:0 0 0 5px rgba(0,195,137,.12);
+    }
+
+    header{
+      position:sticky;top:0;z-index:100;
+      backdrop-filter: blur(16px);
+      background:rgba(245,247,251,.82);
+      border-bottom:1px solid rgba(216,224,243,.7);
+    }
+    .nav{
+      min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    }
+    .brand{
+      display:flex;align-items:center;gap:.9rem;font-weight:800;font-size:1.06rem;
+    }
+    .brand-mark{
+      width:44px;height:44px;border-radius:14px;
+      background:
+        linear-gradient(145deg, rgba(107,43,217,.16), rgba(0,195,137,.16)),
+        #fff;
+      border:1px solid rgba(107,43,217,.14);
+      box-shadow:var(--shadow);
+      display:grid;place-items:center;position:relative;overflow:hidden;
+    }
+    .brand-mark::before,.brand-mark::after{
+      content:"";position:absolute;border-radius:50%;
+      border:2px solid rgba(107,43,217,.38);
+    }
+    .brand-mark::before{width:22px;height:22px}
+    .brand-mark::after{width:10px;height:10px;background:linear-gradient(135deg,var(--primary),var(--accent));border:none}
+    .brand small{display:block;font-size:.72rem;font-weight:600;color:var(--muted)}
+    .nav-links{
+      display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+      font-size:.95rem;color:#2a3040
+    }
+    .nav-links a{font-weight:700;opacity:.88}
+    .nav-links a:hover{opacity:1;color:var(--primary)}
+    .nav-actions{display:flex;gap:.75rem;align-items:center}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+      min-height:48px;padding:.9rem 1.2rem;border-radius:999px;
+      font-weight:800;border:1px solid transparent;transition:.25s ease;
+      cursor:pointer
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;box-shadow:0 16px 34px rgba(107,43,217,.25);
+    }
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-ghost{
+      background:#fff;color:var(--text);border-color:var(--line)
+    }
+    .btn-ghost:hover{transform:translateY(-2px);border-color:rgba(107,43,217,.3);color:var(--primary)}
+
+    .hero{padding:4.6rem 0 3rem}
+    .hero-grid{
+      display:grid;grid-template-columns:1.14fr .86fr;gap:2rem;align-items:center;
+    }
+    .hero-copy h1{
+      margin:.95rem 0 1rem;
+      font-size:clamp(2.5rem, 5vw, 4.7rem);
+      line-height:.94;letter-spacing:-.04em;
+      max-width:11ch;
+    }
+    .hero-copy p{
+      font-size:1.08rem;line-height:1.72;color:var(--muted);
+      max-width:63ch;margin:0 0 1.4rem
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin:1.5rem 0 1.8rem}
+    .hero-stats{
+      display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:.9rem;
+      margin-top:1.3rem;
+    }
+    .stat{
+      background:rgba(255,255,255,.86);border:1px solid var(--line);
+      border-radius:20px;padding:1rem;box-shadow:var(--shadow)
+    }
+    .stat strong{display:block;font-size:1.55rem}
+    .stat span{font-size:.9rem;color:var(--muted)}
+
+    .hero-visual{
+      position:relative;min-height:560px;
+      border-radius:32px;padding:1.2rem;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(238,243,255,.92)),
+        linear-gradient(135deg, rgba(107,43,217,.2), rgba(0,195,137,.1));
+      border:1px solid rgba(216,224,243,.8);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .hero-visual::before{
+      content:"";position:absolute;inset:0;
+      background:
+        linear-gradient(rgba(107,43,217,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(107,43,217,.06) 1px, transparent 1px);
+      background-size:32px 32px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.95), rgba(0,0,0,.35));
+      pointer-events:none;
+    }
+    .floating-card{
+      position:absolute;background:rgba(255,255,255,.96);
+      border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)
+    }
+    .dash{
+      position:absolute;left:6%;right:6%;top:8%;bottom:7%;
+      border-radius:30px;padding:1.15rem;
+      background:linear-gradient(160deg, rgba(107,43,217,.92), rgba(33,23,68,.96));
+      color:#fff;overflow:hidden;
+    }
+    .dash::after{
+      content:"";position:absolute;inset:auto -15% -30% auto;
+      width:300px;height:300px;border-radius:50%;
+      background:radial-gradient(circle, rgba(0,230,164,.32), transparent 68%);
+    }
+    .dash-top{
+      display:flex;justify-content:space-between;align-items:center;gap:1rem;
+      margin-bottom:1rem;position:relative;z-index:2
+    }
+    .dash-badge{
+      padding:.45rem .75rem;border-radius:999px;
+      background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);
+      font-size:.82rem;font-family: Arial Rounded MT Bold, Arial, Helvetica, sans-serif
+    }
+    .dash h3{
+      margin:.2rem 0 .35rem;font-size:1.55rem;line-height:1.05;max-width:12ch
+    }
+    .dash p{margin:0;color:rgba(255,255,255,.78);line-height:1.6;max-width:44ch}
+    .dash-grid{
+      position:relative;z-index:2;
+      display:grid;grid-template-columns:repeat(2,minmax(240px,1fr));
+      gap:1rem;
+      margin-top:1.4rem;
+      align-items:stretch;
+    }
+    .module{
+      padding:1.1rem 1rem;border-radius:22px;
+      background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);
+      min-height:152px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+    }
+    .module strong{display:block;margin-bottom:.35rem;font-size:1rem}
+    .module span{display:block;color:rgba(255,255,255,.74);font-size:.92rem;line-height:1.5}
+    .tiny{
+      font-family: Arial Rounded MT Bold, Arial, Helvetica, sans-serif;
+      font-size:.76rem;letter-spacing:.08em;text-transform:uppercase
+    }
+    .float-1{top:18px;right:18px;padding:1rem 1.05rem;max-width:220px;z-index:3}
+    .float-2{left:18px;bottom:18px;padding:1rem 1.05rem;max-width:220px;z-index:3}
+    .float-3{right:28px;bottom:18px;padding:1rem 1.05rem;max-width:240px;z-index:3}
+
+    section{padding:1rem 0 4rem}
+    .section-head{
+      display:flex;justify-content:space-between;align-items:end;gap:1rem;
+      margin-bottom:1.5rem;flex-wrap:wrap
+    }
+    .section-head h2{
+      margin:.55rem 0 0;font-size:clamp(1.8rem,3vw,3rem);
+      line-height:1;letter-spacing:-.04em;
+    }
+    .section-head p{margin:0;max-width:56ch;color:var(--muted);line-height:1.72}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+    .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+    .card{
+      background:rgba(255,255,255,.92);border:1px solid var(--line);
+      border-radius:28px;padding:1.25rem;box-shadow:var(--shadow);height:100%;
+    }
+    .card-icon{
+      width:54px;height:54px;border-radius:16px;margin-bottom:1rem;
+      display:grid;place-items:center;font-weight:800;
+      background:linear-gradient(135deg, rgba(107,43,217,.12), rgba(0,195,137,.16));
+      color:var(--primary);border:1px solid rgba(107,43,217,.12)
+    }
+    .card h3{margin:0 0 .55rem;font-size:1.18rem}
+    .card p{margin:0;color:var(--muted);line-height:1.68}
+    .card ul{margin:.9rem 0 0;padding-left:1rem;color:#30384a}
+    .card li{margin:.45rem 0;line-height:1.5}
+
+    .split{
+      display:grid;grid-template-columns:1fr 1fr;gap:1.2rem
+    }
+
+    .program-band{
+      border-radius:34px;padding:1.2rem;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.95), rgba(245,247,251,.92));
+      border:1px solid var(--line);box-shadow:var(--shadow)
+    }
+
+    .pathway{
+      position:relative;overflow:hidden
+    }
+    .pathway::after{
+      content:"";position:absolute;inset:auto -30px -30px auto;width:140px;height:140px;
+      background:radial-gradient(circle, rgba(107,43,217,.14), transparent 70%);
+      border-radius:50%;
+      pointer-events:none
+    }
+
+    .impact{
+      display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem;align-items:stretch
+    }
+
+    .quote{
+      background:linear-gradient(145deg, rgba(107,43,217,.08), rgba(0,195,137,.08));
+      border:1px solid var(--line);border-radius:30px;padding:1.45rem;box-shadow:var(--shadow)
+    }
+    .quote blockquote{
+      margin:0;font-size:1.3rem;line-height:1.5;font-weight:700;letter-spacing:-.02em
+    }
+    .quote p{margin:.8rem 0 0;color:var(--muted)}
+
+    .cta{
+      padding:2rem;border-radius:34px;
+      background:linear-gradient(135deg, #1d1239 0%, #3a1f69 48%, #105c4b 100%);
+      color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)
+    }
+    .cta::before{
+      content:"";position:absolute;inset:0;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.14), transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(18,230,164,.18), transparent 18%);
+      pointer-events:none
+    }
+    .cta h2{margin:0 0 .7rem;font-size:clamp(2rem,4vw,3.2rem);line-height:.98;letter-spacing:-.04em}
+    .cta p{margin:0 0 1.2rem;color:rgba(255,255,255,.78);max-width:58ch;line-height:1.7}
+    .cta-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+    .btn-light{background:#fff;color:#1c1930}
+    .btn-outline-light{border-color:rgba(255,255,255,.24);color:#fff;background:transparent}
+
+    footer{
+      padding:2.2rem 0 3rem;color:var(--muted)
+    }
+    .footer-wrap{
+      display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;
+      border-top:1px solid var(--line);padding-top:1.4rem
+    }
+    .footer-links{display:flex;gap:1rem;flex-wrap:wrap}
+    .footer-links a:hover{color:var(--primary)}
+
+    @media (max-width: 1100px){
+      .hero-grid,.impact,.split{grid-template-columns:1fr}
+      .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hero-copy h1{max-width:14ch}
+      .hero-visual{min-height:520px}
+    }
+
+    @media (max-width: 760px){
+      .nav{padding:.75rem 0;align-items:flex-start}
+      .nav,.nav-links,.nav-actions{flex-direction:column;align-items:flex-start}
+      .nav-links{gap:.8rem}
+      .hero{padding-top:2.5rem}
+      .hero-stats,.grid-3,.grid-4,.dash-grid{grid-template-columns:1fr}
+      .hero-visual{min-height:auto;padding:1rem 1rem 18rem}
+      .dash{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin-top:5.5rem;border-radius:26px}
+      .dash-top{margin-bottom:1.1rem}
+      .float-1{right:12px;top:14px;max-width:calc(100% - 24px)}
+      .float-2{left:12px;bottom:12px;max-width:calc(100% - 24px)}
+      .float-3{right:12px;bottom:150px;max-width:calc(100% - 24px)}
+      .section-head h2{max-width:12ch}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="RoboTechi Foundation home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          RoboTechi Foundation
+          <small>The nonprofit arm of RoboTechi Co.</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#mission">Mission</a>
+        <a href="#programs">Programs</a>
+        <a href="#pathways">Learning Paths</a>
+        <a href="#educators">Educators</a>
+        <a href="#impact">Impact</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="#programs">Explore programs</a>
+        <a class="btn btn-primary" href="#support">Get involved</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Tech education for the next wave of builders</span>
+          <h1>Learn web, hardware, and networking through real creation.</h1>
+          <p>
+            RoboTechi Foundation is the nonprofit education arm of RoboTechi Co. We create hands-on pathways into technology by teaching
+            <strong>web development</strong>, <strong>microcontrollers and electronics</strong>, and <strong>networking</strong> using RoboTechi products alongside trusted third-party tools and platforms.
+          </p>
+          <p>
+            Our goal is simple: give young people, families, schools, and communities the access, guidance, and creative confidence to move from
+            curiosity to real-world building.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#programs">Start exploring</a>
+            <a class="btn btn-ghost" href="#mission">Our mission</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Web</strong>
+              <span>HTML, CSS, JavaScript, UI thinking, and deployment basics</span>
+            </div>
+            <div class="stat">
+              <strong>Hardware</strong>
+              <span>Microcontrollers, sensors, circuits, soldering, and electronics labs</span>
+            </div>
+            <div class="stat">
+              <strong>Networks</strong>
+              <span>Connectivity, troubleshooting, device setup, and hands-on lab learning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="floating-card float-1">
+            <div class="tiny">Community Track</div>
+            <strong>Creative computing for all ages</strong>
+            <p style="margin:.45rem 0 0;color:var(--muted);line-height:1.55">Workshops, guided builds, and future-ready skills grounded in access and imagination.</p>
+          </div>
+
+          <div class="dash">
+            <div class="dash-top">
+              <div>
+                <div class="dash-badge">RoboTechi Foundation // Education Console</div>
+                <h3>From ideas to working tech.</h3>
+                <p>Build websites, explore electronics, program boards, and understand networks through guided lessons that turn curiosity into real confidence.</p>
+              </div>
+            </div>
+
+            <div class="dash-grid">
+              <div class="module">
+                <span class="tiny">01 // Web Development</span>
+                <strong>Design and publish</strong>
+                <span>Students learn how to shape ideas for the web by creating portfolio pages, community sites, and simple digital experiences they can be proud to publish.</span>
+              </div>
+              <div class="module">
+                <span class="tiny">02 // Microcontrollers</span>
+                <strong>Prototype with purpose</strong>
+                <span>Learners explore approachable boards, sensors, and hands on experiments that reveal how hardware responds, communicates, and comes to life.</span>
+              </div>
+              <div class="module">
+                <span class="tiny">03 // Electronics</span>
+                <strong>Understand the physical layer</strong>
+                <span>This track introduces circuits, parts, power flow, and repair awareness so students can understand how digital ideas become physical tools.</span>
+              </div>
+              <div class="module">
+                <span class="tiny">04 // Networking</span>
+                <strong>Connect the stack</strong>
+                <span>Students discover how devices connect, how networks are organized, and how to troubleshoot the systems that keep technology working together.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-card float-2">
+            <div class="tiny">Foundation Focus</div>
+            <strong>Education that feels real</strong>
+            <p style="margin:.45rem 0 0;color:var(--muted);line-height:1.55">Students learn through projects that mirror startups, labs, repair benches, and community tech spaces.</p>
+          </div>
+
+          <div class="floating-card float-3">
+            <div class="tiny">Tools</div>
+            <strong>RoboTechi + partner ecosystems</strong>
+            <p style="margin:.45rem 0 0;color:var(--muted);line-height:1.55">Use RoboTechi products together with third-party platforms, boards, kits, and networking tools.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Mission</span>
+            <h2>Access, creativity, and technical confidence.</h2>
+          </div>
+          <p>
+            We believe tech education should feel practical, welcoming, and inspiring. RoboTechi Foundation opens real pathways into digital creation for learners who deserve access to both strong skills and a sense of possibility.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">01</div>
+            <h3>Teach through making</h3>
+            <p>We center project-based learning so learners can see, touch, test, and share what they build instead of only studying theory.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">02</div>
+            <h3>Bridge software and hardware</h3>
+            <p>Our programs connect websites, devices, electronics, and networks so students understand how systems work together in the real world.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">03</div>
+            <h3>Grow local builders</h3>
+            <p>We want communities to move from consumers of technology to creators of products, businesses, labs, and new ideas of their own.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Programs</span>
+            <h2>Four core learning lanes.</h2>
+          </div>
+          <p>
+            Each program is flexible by design, which makes it easy for schools, families, youth groups, and community spaces to focus on one area or combine several into a fuller learning experience.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card pathway">
+            <div class="card-icon">&lt;/&gt;</div>
+            <h3>Web Development</h3>
+            <p>Introduce learners to front-end development, responsive design, digital storytelling, and publishing on the open web.</p>
+            <ul>
+              <li>HTML, CSS, and JavaScript foundations</li>
+              <li>Creative landing pages and portfolio builds</li>
+              <li>Small business and community site design</li>
+            </ul>
+          </article>
+
+          <article class="card pathway">
+            <div class="card-icon">µC</div>
+            <h3>Microcontrollers</h3>
+            <p>Build understanding of programmable hardware through interactive boards, inputs, outputs, and sensor-driven projects.</p>
+            <ul>
+              <li>Board setup and basic coding workflows</li>
+              <li>LED, sensor, and automation experiments</li>
+              <li>Prototyping with RoboTechi and partner tools</li>
+            </ul>
+          </article>
+
+          <article class="card pathway">
+            <div class="card-icon">⚡</div>
+            <h3>Electronics</h3>
+            <p>Help learners move beyond screens into the world of circuits, components, repair literacy, and device-building fundamentals.</p>
+            <ul>
+              <li>Basic circuit concepts and breadboarding</li>
+              <li>Parts identification and hands-on labs</li>
+              <li>Intro to soldering and hardware design thinking</li>
+            </ul>
+          </article>
+
+          <article class="card pathway">
+            <div class="card-icon">LAN</div>
+            <h3>Networking</h3>
+            <p>Teach how devices communicate through practical activities in setup, troubleshooting, local networks, and connected systems.</p>
+            <ul>
+              <li>Home and lab network concepts</li>
+              <li>Device configuration and diagnostics</li>
+              <li>Career awareness for IT and infrastructure paths</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pathways">
+      <div class="container program-band">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Learning pathways</span>
+            <h2>Flexible tracks for youth, schools, and communities.</h2>
+          </div>
+          <p>
+            The foundation can support one day workshops, after school series, multi week sessions, or ongoing community labs based on the needs of your learners and your space.
+          </p>
+        </div>
+
+        <div class="split">
+          <article class="card">
+            <div class="card-icon">Y</div>
+            <h3>Youth programs</h3>
+            <p>Starter-friendly experiences for young creators who want to explore coding, circuits, and creative technology in a guided way.</p>
+            <ul>
+              <li>Beginner workshops with visual, hands-on outcomes</li>
+              <li>Maker challenges using accessible tools and kits</li>
+              <li>Confidence-building pathways into future study and careers</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">S</div>
+            <h3>Schools and educators</h3>
+            <p>Structured support for teachers and schools who want project-ready material, implementation guidance, and tech education experiences that feel current.</p>
+            <ul>
+              <li>Curriculum-aligned workshop support</li>
+              <li>Activity kits and lesson-ready modules</li>
+              <li>Practical integration with existing classroom goals</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">C</div>
+            <h3>Community labs</h3>
+            <p>Programs built for libraries, centers, nonprofits, and neighborhood spaces where technology can become a tool for creative empowerment.</p>
+            <ul>
+              <li>Drop-in labs and guided build sessions</li>
+              <li>Repair-minded learning and device literacy</li>
+              <li>Local collaboration with mentors and partners</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">P</div>
+            <h3>Product-connected learning</h3>
+            <p>Use RoboTechi devices, kits, and future products alongside selected third-party vendors to help learners engage with real tools and systems.</p>
+            <ul>
+              <li>Hardware that supports project-based learning</li>
+              <li>Partner ecosystem integration where useful</li>
+              <li>Clear progression from exploration to prototype</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="educators">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">For educators & partners</span>
+            <h2>Built to support teaching, not complicate it.</h2>
+          </div>
+          <p>
+            Our foundation programs are designed for educators, mentors, and organizations that want to offer meaningful technology learning without having to build everything from the ground up.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">Kit</div>
+            <h3>Workshop-ready modules</h3>
+            <p>Use structured sessions with clear outcomes, materials guidance, and scalable learning blocks for different age groups.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">Lab</div>
+            <h3>Hands-on demonstration model</h3>
+            <p>Every topic is rooted in real doing: building a page, wiring a circuit, programming a board, or configuring a networked device.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">Path</div>
+            <h3>Career-connected exposure</h3>
+            <p>Learners gain early awareness of pathways into design, development, IT support, embedded systems, and modern technical entrepreneurship.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="container impact">
+        <div class="quote">
+          <span class="eyebrow">Why it matters</span>
+          <blockquote>
+            When learners build something they can actually launch, wire, power, or connect, technology becomes less abstract and more possible.
+          </blockquote>
+          <p>
+            RoboTechi Foundation helps communities experience that shift through practical learning, relevant tools, and the creative momentum that comes from building something real.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">∞</div>
+          <h3>What we aim to grow</h3>
+          <ul>
+            <li>More youth seeing themselves as builders, not just users</li>
+            <li>More schools and community spaces equipped to teach modern tech</li>
+            <li>More local confidence around web, hardware, and connected systems</li>
+            <li>More pathways into innovation, entrepreneurship, and technical careers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="container">
+        <div class="cta">
+          <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#fff">Get involved</span>
+          <h2>Help power the next generation of makers.</h2>
+          <p>
+            Whether you are a school, community center, mentor, sponsor, family, or future partner, RoboTechi Foundation is creating space for people to learn by building with real technology.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-light" href="mailto:hello@robotechi.org">Partner with us</a>
+            <a class="btn btn-outline-light" href="mailto:hello@robotechi.org?subject=Support%20RoboTechi%20Foundation">Support the foundation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>
+        <strong style="display:block;color:var(--text)">RoboTechi Foundation</strong>
+        <span>Nonprofit education within the RoboTechi ecosystem.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#mission">Mission</a>
+        <a href="#programs">Programs</a>
+        <a href="#educators">Educators</a>
+        <a href="#support">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
